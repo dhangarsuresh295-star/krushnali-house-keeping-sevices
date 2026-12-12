@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About & Services | Krushnali</title><style>
+:root{--green:#153b30;--deep:#0c251e;--gold:#c9a96e;--cream:#f6f5ef;--ink:#172820}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}.brand{font-weight:800;letter-spacing:2px;color:white}
+header{position:absolute;top:0;left:0;width:100%;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;z-index:3;color:white}
+nav{display:flex;gap:24px}nav a{font-size:12px;letter-spacing:1px;color:white}
+.btn{display:inline-block;background:var(--gold);color:#15291f;padding:16px 25px;font-weight:800;font-size:12px;letter-spacing:1.5px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-4px);background:#e0c58e}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+h1,h2{font-family:Georgia,serif}
+footer{background:var(--deep);color:#e7ece8;padding:28px;text-align:center;font-size:12px;line-height:1.8}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:650px){header{padding:18px 5%;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px}.btn{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.hero{padding:145px 8% 70px;color:white;background:linear-gradient(90deg,#0b241cdd,#0b241c88),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font-size:clamp(40px,6vw,66px);margin:15px 0}.hero p{line-height:1.8;max-width:650px;color:#e5eee8}
+section{padding:70px 8%}.heading{text-align:center;margin:0 auto 38px;max-width:680px}.heading h2{font-size:42px;margin:12px}.heading p{color:#65736b;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;box-shadow:0 10px 30px #173d3212;padding-bottom:20px}.card img{width:100%;height:190px;object-fit:cover}.card h3,.card p,.card button{margin-left:18px;margin-right:18px}.card h3{font: bold 23px Georgia}.card p{font-size:13px;color:#64736b;line-height:1.7}.more{display:none;margin:10px 18px;color:#53645a;font-size:13px;line-height:1.7}.more.show{display:block}.know{margin-top:8px;background:none;border:0;border-bottom:1px solid var(--gold);padding:8px 0;font-weight:bold;cursor:pointer}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#e8eee7}.about img{width:100%;height:350px;object-fit:cover}.about p{line-height:1.9;color:#5f7066}
+.gallery{background:#fff}.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gallery-item{position:relative;overflow:hidden;min-height:220px;background:#dce4dd}.gallery-item img{width:100%;height:260px;display:block;object-fit:cover;transition:transform .6s}.gallery-item:hover img{transform:scale(1.07)}.gallery-item span{position:absolute;left:0;right:0;bottom:0;padding:35px 16px 15px;color:white;font-weight:bold;letter-spacing:1px;font-size:12px;background:linear-gradient(transparent,#071a13dd)}.gallery-note{text-align:center;color:#77837b;font-size:12px;margin-top:18px}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-item,.gallery-item img{height:180px;min-height:180px}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.heading h2{font-size:34px}}
+</style></head><body>
+<header><div class="brand">KRUSHNALI • HOUSE KEEPING</div><nav><a href="index.html">HOME</a><a href="information.html">SERVICES</a><a href="registration.html">REGISTER</a></nav></header>
+<div class="hero"><div class="kicker">ABOUT OUR COMPANY</div><h1>Thoughtful care<br>for every space.</h1><p>Krushnali House Keeping Services aims to make homes and workplaces feel fresh, neat and welcoming. Explore our services and register your booking enquiry.</p><a class="btn" href="registration.html">REGISTER FOR A SERVICE →</a></div>
+<section><div class="heading"><div class="kicker">WHAT WE OFFER</div><h2>Our Housekeeping Services</h2><p>Choose a service below and tap Know More to read a little about it.</p></div>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=85" alt="Home cleaning"><h3>Home Cleaning</h3><p>Freshen up your everyday living spaces.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">Enquire about floors, dusting, bedrooms, living areas and commonly used surfaces.</div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=85" alt="Bathroom cleaning"><h3>Bathroom Cleaning</h3><p>A detailed refresh for bathroom spaces.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">Ask about cleaning tiles, basins, taps, mirrors and bathroom floors.</div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" alt="Kitchen cleaning"><h3>Kitchen Cleaning</h3><p>Care for the heart of your home.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">Discuss counters, sinks, cabinet exteriors, tiles and accessible surfaces.</div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85" alt="Office cleaning"><h3>Office Cleaning</h3><p>Keep work areas neat and welcoming.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">Share your workplace size, preferred schedule and cleaning requirements.</div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1600210372486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85" alt="Deep cleaning"><h3>Deep Cleaning</h3><p>Extra attention for a detailed clean.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">A detailed cleaning enquiry for areas needing extra attention. Scope can be agreed before booking.</div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85" alt="Sofa cleaning"><h3>Sofa & Upholstery</h3><p>Refresh your soft furnishings.</p><button class="know" onclick="toggleMore(this)">KNOW MORE +</button><div class="more">Ask about suitable cleaning for your sofa fabric and upholstery condition.</div></article>
+</div></section>
+<section class="gallery"><div class="heading"><div class="kicker">A CLOSER LOOK</div><h2>Spaces That Feel Fresh</h2><p>Explore examples of the clean, welcoming spaces our housekeeping services are designed to support.</p></div><div class="gallery-grid">
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1600210372486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Bright, tidy living room"><span>FRESH LIVING SPACES</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85" alt="Clean modern kitchen"><span>NEAT KITCHENS</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=85" alt="Bathroom interior"><span>REFRESHED BATHROOMS</span></div>
+<div class="gallery-item"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Organised office workspace"><span>PRODUCTIVE WORKSPACES</span></div>
+</div><p class="gallery-note">Illustrative photos. Actual service results may vary by property and cleaning requirements.</p></section>
+<section class="about"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Clean home interior"><div><div class="kicker">THE BUSINESS</div><h2>Clean spaces.<br>Peaceful minds.</h2><p><b>Owner:</b> Dhanraj Sopan Dhanke</p><p><b>Location:</b> Surat, Gujarat</p><p><b>Mobile:</b> 8758982735</p><a class="btn" href="registration.html">CONTINUE TO REGISTRATION →</a></div></section>
+<footer>KRUSHNALI HOUSE KEEPING SERVICES · OWNER: DHANRAJ SOPAN DHANKE · SURAT · 8758982735</footer>
+<script>function toggleMore(b){const m=b.nextElementSibling;m.classList.toggle('show');b.textContent=m.classList.contains('show')?'KNOW LESS −':'KNOW MORE +';}</script></body></html>

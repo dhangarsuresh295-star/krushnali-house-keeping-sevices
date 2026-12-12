@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank You | Krushnali</title><style>
+:root{--green:#153b30;--deep:#0c251e;--gold:#c9a96e;--cream:#f6f5ef;--ink:#172820}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}.brand{font-weight:800;letter-spacing:2px;color:white}
+header{position:absolute;top:0;left:0;width:100%;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;z-index:3;color:white}
+nav{display:flex;gap:24px}nav a{font-size:12px;letter-spacing:1px;color:white}
+.btn{display:inline-block;background:var(--gold);color:#15291f;padding:16px 25px;font-weight:800;font-size:12px;letter-spacing:1.5px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-4px);background:#e0c58e}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+h1,h2{font-family:Georgia,serif}
+footer{background:var(--deep);color:#e7ece8;padding:28px;text-align:center;font-size:12px;line-height:1.8}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:650px){header{padding:18px 5%;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px}.btn{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{min-height:100vh;background:linear-gradient(135deg,#102b22,#1c4a3a);display:grid;place-items:center;color:white;padding:25px}
+.thanks{max-width:680px;text-align:center;padding:55px 30px;border:1px solid #c9a96e88;background:#ffffff09;backdrop-filter:blur(5px);animation:rise 1s ease}
+.check{width:78px;height:78px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:38px;margin:0 auto 25px}
+.kicker{color:#dfc48f}h1{font-size:clamp(40px,7vw,65px);margin:18px 0}.thanks p{line-height:1.9;color:#e1e9e3}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}.outline{background:transparent;border:1px solid #d7c08e;color:white}.small{font-size:11px;color:#c9d7cf;margin-top:25px}
+</style></head><body><main class="thanks"><div class="check">✓</div><div class="kicker">KRUSHNALI HOUSE KEEPING SERVICES</div><h1>Thank You!</h1><p>Thank you for visiting us and submitting your registration enquiry.<br>We appreciate your interest. Our team will contact you to discuss your request.</p><div class="actions"><a class="btn" id="whatsapp" href="#" target="_blank" rel="noopener">SEND ENQUIRY ON WHATSAPP ↗</a><a class="btn outline" href="index.html">BACK TO HOME</a></div><p class="small">Owner: Dhanraj Sopan Dhanke · Surat · 8758982735<br>Your booking is confirmed only after our team contacts you.</p></main>
+<script>
+try{const msg=sessionStorage.getItem('krushnaliWhatsAppMessage');if(msg)document.getElementById('whatsapp').href='https://wa.me/918758982735?text='+encodeURIComponent(msg);else document.getElementById('whatsapp').style.display='none';}catch(e){document.getElementById('whatsapp').style.display='none';}
+</script></body></html>

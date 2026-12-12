@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registration | Krushnali</title><style>
+:root{--green:#153b30;--deep:#0c251e;--gold:#c9a96e;--cream:#f6f5ef;--ink:#172820}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}.brand{font-weight:800;letter-spacing:2px;color:white}
+header{position:absolute;top:0;left:0;width:100%;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;z-index:3;color:white}
+nav{display:flex;gap:24px}nav a{font-size:12px;letter-spacing:1px;color:white}
+.btn{display:inline-block;background:var(--gold);color:#15291f;padding:16px 25px;font-weight:800;font-size:12px;letter-spacing:1.5px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-4px);background:#e0c58e}
+.kicker{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+h1,h2{font-family:Georgia,serif}
+footer{background:var(--deep);color:#e7ece8;padding:28px;text-align:center;font-size:12px;line-height:1.8}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal{0%{opacity:0;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:650px){header{padding:18px 5%;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px}.btn{padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body{min-height:100vh;background:linear-gradient(120deg,#e6eee7,#f8f6ef)}header{position:relative;background:var(--deep)}
+main{max-width:820px;margin:55px auto;padding:0 20px}.panel{background:white;padding:clamp(24px,5vw,48px);box-shadow:0 20px 60px #173d3215;border-radius:5px;animation:rise .8s ease}
+.panel h1{font-size:42px;margin:12px 0}.panel p{color:#65736b;line-height:1.7}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+label{display:block;font-size:11px;letter-spacing:1px;font-weight:bold;margin-bottom:8px;color:#42584c}input,select,textarea{width:100%;padding:14px;border:1px solid #d6dfd7;background:#fcfdfb;font:14px Arial;color:#172820;border-radius:3px}textarea{min-height:95px;resize:vertical}.full{grid-column:1/-1}.submit{width:100%;margin-top:22px}.note{font-size:11px;margin-top:14px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.panel h1{font-size:34px}}
+</style></head><body>
+<header><div class="brand">KRUSHNALI • HOUSE KEEPING</div><nav><a href="index.html">HOME</a><a href="information.html">SERVICES</a></nav></header>
+<main><div class="panel"><div class="kicker">BOOKING REGISTRATION</div><h1>Let's care for your space.</h1><p>Enter your details below to register your service enquiry. After submitting, you will see a thank-you page and your enquiry will be prepared for WhatsApp.</p>
+<form id="registerForm"><div class="formgrid">
+<div><label for="name">FULL NAME *</label><input id="name" required placeholder="Your full name"></div>
+<div><label for="mobile">MOBILE NUMBER *</label><input id="mobile" type="tel" inputmode="numeric" pattern="[0-9+\-\s]{10,15}" required placeholder="Your mobile number"></div>
+<div><label for="service">SERVICE REQUIRED *</label><select id="service" required><option value="">Choose service</option><option>Home Cleaning</option><option>Bathroom Cleaning</option><option>Kitchen Cleaning</option><option>Office Cleaning</option><option>Deep Cleaning</option><option>Sofa & Upholstery</option><option>Other / Not sure</option></select></div>
+<div><label for="date">PREFERRED DATE *</label><input id="date" type="date" required></div>
+<div><label for="time">PREFERRED TIME</label><select id="time"><option>Flexible</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+<div class="full"><label for="address">FULL ADDRESS IN SURAT *</label><textarea id="address" required placeholder="Area, street and full address"></textarea></div>
+<div class="full"><label for="notes">ADDITIONAL DETAILS</label><textarea id="notes" placeholder="Any special instructions (optional)"></textarea></div>
+</div><button class="btn submit" type="submit">SUBMIT REGISTRATION →</button><p class="note">Your request is an enquiry, not a confirmed booking. Krushnali will contact you to confirm availability and pricing.</p></form></div></main>
+<footer>KRUSHNALI HOUSE KEEPING SERVICES · 8758982735 · SURAT</footer>
+<script>
+const dateInput=document.getElementById('date');const now=new Date();dateInput.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('registerForm').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;
+const data={name:document.getElementById('name').value,mobile:document.getElementById('mobile').value,service:document.getElementById('service').value,date:dateInput.value,time:document.getElementById('time').value,address:document.getElementById('address').value,notes:document.getElementById('notes').value};
+try{sessionStorage.setItem('krushnaliBooking',JSON.stringify(data));}catch(err){}
+const msg=`Hello Krushnali House Keeping Services, I have submitted a booking enquiry. Name: ${data.name}; Mobile: ${data.mobile}; Service: ${data.service}; Date: ${data.date}; Time: ${data.time}; Address: ${data.address}; Details: ${data.notes||'None'}. Please contact me to confirm.`;
+try{sessionStorage.setItem('krushnaliWhatsAppMessage',msg);}catch(err){}
+window.location.href='thankyou.html';
+});
+</script></body></html>
